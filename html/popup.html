@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Watch Later Tool (Export & Remove)</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        width: 400px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        padding: 0;
+        overflow: hidden;
+      }
+      
+      .header {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        padding: 24px 20px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      
+      .logo-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      
+      .header img {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      
+      .header-title {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+        text-align: center;
+        line-height: 1.4;
+      }
+      
+      .version {
+        font-size: 12px;
+        opacity: 0.75;
+        font-weight: 400;
+      }
+      
+      .content {
+        padding: 24px 20px;
+      }
+      
+      .notice {
+        background: rgba(255, 255, 255, 0.12);
+        border-left: 3px solid #fbbf24;
+        padding: 16px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        line-height: 1.8;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      
+      .notice-icon {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        background: #fbbf24;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        color: #1f2937;
+      }
+      
+      .notice-text {
+        flex: 1;
+        font-weight: 700;
+      }
+      
+      .action-button {
+        width: 100%;
+        background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        color: white;
+        border: none;
+        padding: 16px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        letter-spacing: 0.2px;
+      }
+      
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      }
+      
+      .action-button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+      }
+      
+      .button-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .footer {
+        background: rgba(0, 0, 0, 0.15);
+        padding: 18px 20px;
+        text-align: center;
+        font-size: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .footer-text {
+        margin-bottom: 10px;
+        opacity: 0.95;
+        font-weight: 500;
+      }
+      
+      .footer a {
+        color: #fbbf24;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+      }
+      
+      .footer a:hover {
+        color: #fcd34d;
+        text-decoration: underline;
+      }
+      
+      .coffee-icon {
+        display: inline-block;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      <!--<div class="logo-container">
+        <img src="../images/icon64.png" alt="YouTube Watch Later Tool (Export & Remove)">-->
+        <span class="header-title">YouTube Watch Later Tool<br>(Export & Remove)</span>
+      <!--</div>-->
+    </div>
+    
+    <div class="content">
+      <div class="notice">
+        <div class="notice-icon">!</div>
+        <div class="notice-text">If extension is not working please restart browser and make sure
+YouTube language is set to English.</div>
+      </div>
+      <button id="removeMemberButton" class="action-button">
+        <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>Open Watch Later Videos</span>
+      </button>
+    </div>
+    
+    <div class="footer">
+      <div class="footer-text">Enjoying this extension?</div>
+      <a id="supportPageLocal" href="#">
+        <span class="coffee-icon">☕</span>
+        <span>Buy me a coffee</span>
+      </a>
+    </div>
+    
+    <script src="../js/plugins/jquery3.6.1.min.js"></script>
+    <script src="../js/scripts/popup.js"></script>
+    <script src="../js/scripts/common.js"></script>
+  </body>
+</html>
